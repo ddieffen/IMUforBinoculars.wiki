@@ -98,6 +98,46 @@ Finalement, étant donné que l'observateur ne se situe probablement pas sur le 
   //L'heure sidérale locale en heure décimale
 ```
 
+## Calcul des Quaternions et angles d'Euler
+
+Les algorithmes de fusion de données pour centrales inertielles disponibles publiquement sont encore assez rare, mais tout de même performant. Leur limitation se site dans le fait que des algoritmes plus performant vont avoir des méthodes de compensation en température ou de rejection continue de perturbations electromagnétiques que les algorithmes open source n'ont pas. Je ne sais pas rentrer dans les détails de l'algorithme open source utilisé, mais une bonne description est disponible ici : Afin de http://www.olliw.eu/2013/imu-data-fusing/
+
+## Conversion en coordonnées stellaires
+
+Le calcul de l’ascension droite et de la déclinaison se font de la façon suivante. Il faut en premier lieu calculer la déclinaison, puis l’ascension droite.
+
+Le calcul de la déclinaison utilise:
+az : l'azimut, 0 au nord puis augmentant lorsque l'on tourne vers l'est
+al : l'altitude ou l'angle par rapport à l'horizon
+latN : la latitude de l'observateur, positive losqu'au nord de l'équateur
+```c_cpp
+  double sinDe = (sin(al) * sin(latN)) + (cos(al) * cos(latN) * cos(az));
+  double de = asin(sinDe);
+```
+
+Le calcul de l’ascension droite se fait de la façon suivante:
+az : l'azimut, 0 au nord puis augmentant lorsque l'on tourne vers l'est
+al : l'altitude ou l'angle par rapport à l'horizon
+latN : la latitude de l'observateur, positive losqu'au nord de l'équateur
+de : Déclinaison
+LST : heure sidérale locale
+
+```c_cpp
+  double cosHA = (sin(al) - (sin(latN) * sin(de))) / (cos(latN) * cos(de));
+  double ha = acos(cosHA);
+  if (sin(az) > 0) {
+    ha = 2 * PI - ha;
+  }
+  ha = ha / (2 * PI) * 24; //calculate the hour angle in decimal hours
+
+  //Now we can convert the hour angle into Right Ascention
+  double ra = lst - ha;
+  if (ra < 0) {
+    ra = ra + 24;
+  }
+  return ra; //this is the right ascention
+```
+
 # Stellarium et Protocole LX200
 
 Afin de communiquer avec le logiciel Stellarium, le protocole LX200 est utilisé. Le plug-in se charge d'envoyer sur le port série les commandes #:GR# et #:GD#. Il espère une réponse du télescope contenant l’ascension droite et la déclinaison. Ici le Teensy est programmé pour répondre comme si il était un télescope, ainsi Stellarium affiche la direction pointée.
