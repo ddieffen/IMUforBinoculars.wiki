@@ -1,12 +1,12 @@
 Welcome to the IMUforBinoculars wiki!
 
-==Project Overview==
+# Project Overview
 
-==IMU==
+# IMU
 
-==GPS==
+# GPS
 
-==Coordinate System==
+# Coordinate System
 
-==Stellarium and LX200 Protocol==
+# Stellarium and LX200 Protocol
 
