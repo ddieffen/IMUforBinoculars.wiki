@@ -66,8 +66,8 @@ DD : Le numéro du jour dans le mois
   int E = int(30.6001 * (MM + 1));
   double JD0 = B + C + E + DD + 1720994.5; 
   //JD0 (Julian Date) représente la date en jour julien au minuit précédent.
-  //Le chiffre se termine en .5 car par convention, le jour julien est défini en prenant comme origine
-  //l'heure de midi chaque jour.
+  //Le chiffre se termine en .5 car par convention, le jour julien est défini 
+  //en prenant comme origine l'heure de midi chaque jour.
 ```
 
 Pour le calcul de l'heure sidérale GMT, nous aurons besoin de:
