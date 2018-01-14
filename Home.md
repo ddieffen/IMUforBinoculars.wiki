@@ -47,6 +47,20 @@ Afin de calculer la direction pointée, nous devons réaliser les opération sui
 - Calculer le jour julien, et l'heure sidérale locale
 - Calculer l’ascension droite et la déclinaison
 
+Pour calculer le jour julien:
+```c_cpp
+ if (MM < 3) {
+    MM = MM + 12;
+    YYYY = YYYY - 1;
+  }
+
+  int A = int(YYYY / 100);
+  int B = 2 - A + int(A / 4);
+  int C = int(365.25 * YYYY);
+  int E = int(30.6001 * (MM + 1));
+  double JD0 = B + C + E + DD + 1720994.5; //Calculate JD (Julian Date) for the day on the previous midnight.
+```
+
 # Stellarium et Protocole LX200
 
 Afin de communiquer avec le logiciel Stellarium, le protocole LX200 est utilisé. Le plug-in se charge d'envoyer sur le port série les commandes #:GR# et #:GD#. Il espère une réponse du télescope contenant l’ascension droite et la déclinaison. Ici le Teensy est programmé pour répondre comme si il était un télescope, ainsi Stellarium affiche la direction pointée.
