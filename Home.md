@@ -102,6 +102,10 @@ Finalement, étant donné que l'observateur ne se situe probablement pas sur le 
 
 Les algorithmes de fusion de données pour centrales inertielles disponibles publiquement sont encore assez rare, mais tout de même performant. Leur limitation se site dans le fait que des algoritmes plus performant vont avoir des méthodes de compensation en température ou de rejection continue de perturbations electromagnétiques que les algorithmes open source n'ont pas. Je ne sais pas rentrer dans les détails de l'algorithme open source utilisé, mais une bonne description est disponible ici : Afin de http://www.olliw.eu/2013/imu-data-fusing/
 
+Cet algorithme va calculer les 3 angles d'Euler, Yaw, Pitch, Roll qui nous servirons de données d'entrées pour la suite. Pour cette application l'angle Roll ne sert à rien et peut être oublié dans le reste des calculs. L'angle Yaw représente l’azimut, et l'angle Pitch représente l'altitude ou élévation par rapport à l'horizon.
+
+![Euler Angles](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/255px-Euler2a.gif)
+
 ## Conversion en coordonnées stellaires
 
 Le calcul de l’ascension droite et de la déclinaison se font de la façon suivante. Il faut en premier lieu calculer la déclinaison, puis l’ascension droite.
@@ -137,6 +141,10 @@ LST : heure sidérale locale
   }
   return ra; //this is the right ascention
 ```
+
+L’ascension droite et la déclinaison servent de repère pour les objets célestes. L'origine de ce repère est le croisement de l'équateur céleste et du point vernal.
+
+![RaDec](https://raw.githubusercontent.com/ddieffen/IMUforBinoculars/master/Wiki/Ra_and_dec.png)
 
 # Stellarium et Protocole LX200
 
