@@ -5,7 +5,7 @@
 
 Sur la photo ci-dessous, on peut voir que les tensions SDA et SCL mettent beaucoup trop de temps à monter. Ceci est du au fait que la capacitance de la ligne est trop élevée (câble trop long) par rapport aux résistances de pull-up.
 
-[https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/DS1Z_QuickPrint26.png](Trop de capacitance)
+[Trop de capacitance](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/DS1Z_QuickPrint26.png)
 
 En raccourcissant le câble et en abaissant la valeur de la résistance de pull-up, on obtiens des temps de montée vraiment plus propres. Pour un bon fonctionnement, la tension sur les lignes SDA et SCL doivent ressembler plus à la photos ci-dessous.
 
