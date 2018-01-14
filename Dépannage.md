@@ -10,3 +10,7 @@ Sur la photo ci-dessous, on peut voir que les tensions SDA et SCL mettent beauco
 En raccourcissant le câble et en abaissant la valeur de la résistance de pull-up, on obtiens des temps de montée vraiment plus propres. Pour un bon fonctionnement, la tension sur les lignes SDA et SCL doivent ressembler plus à la photos ci-dessous.
 
 ![Bon temps de réaction I2C](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/DS1Z_QuickPrint27.png)
+
+# Pas de communication avec le GPS
+
+- Le GPS communique au moyen d'une liaison série asynchrone TTL. Les données sont échangées à 9600 bps sur cette ligne, le port série utilisé dans le Teensy doit donc être configuré pour fonctionner à 9600 bps, il faut vérifier cela dans le setup.
