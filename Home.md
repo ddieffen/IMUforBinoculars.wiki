@@ -43,11 +43,17 @@ Le récepteur GPS est tout ce qu'il y a de plus banal. Un petit module GPS avec 
 
 Afin de calculer la direction pointée, nous devons réaliser les opération suivantes:
 - Calculer les quaternions en utilisant l'algorithme de Mahony & Madgwick
-- Calculer les angles d'Euleur
+- Calculer les angles d'Euler
 - Calculer le jour julien, et l'heure sidérale locale
 - Calculer l’ascension droite et la déclinaison
 
-Pour calculer le jour julien:
+## Calcul du jour julien, de l'heure sidérale GMT et de l'heure sidérale locale
+
+Pour le calcul du jour julien, nous aurons besoin de : 
+YYYY : L'année courante (de notre calendrier Grégorien)
+MM : Le numéro du mois courant
+DD : Le numéro du jour dans le mois
+
 ```c_cpp
  if (MM < 3) {
     MM = MM + 12;
@@ -58,7 +64,38 @@ Pour calculer le jour julien:
   int B = 2 - A + int(A / 4);
   int C = int(365.25 * YYYY);
   int E = int(30.6001 * (MM + 1));
-  double JD0 = B + C + E + DD + 1720994.5; //Calculate JD (Julian Date) for the day on the previous midnight.
+  double JD0 = B + C + E + DD + 1720994.5; 
+  //JD0 (Julian Date) représente la date en jour julien au minuit précédent.
+  //Le chiffre se termine en .5 car par convention, le jour julien est défini en prenant comme origine
+  //l'heure de midi chaque jour.
+```
+
+Pour le calcul de l'heure sidérale GMT, nous aurons besoin de:
+- hh : L'heure GMT (donnée par le GPS ou l'horloge RTC)
+- mm : Les minutes de l'heure GMT
+- ss : les secondes de la minute courante
+
+```c_cpp
+//GMT sideral time
+  double UT = hh + mm / 60 + ss / 3600; //GMT time in decimal hour
+  double JD = JD0 + UT / 24;
+
+  double D = JD - 2451545.0;
+  double D0 = JD0 - 2451545.0;
+  double T = (JD - 2451545.0) / 36525.0;
+  //double TO = 6.697374558 + (2400.051336 * T) + (0.000025862 * T * T) + (UT * 1.0027379093);
+  double TO = 18.697374558 + 24.06570982441908 * D;
+  TO = fmod(TO, 24);
+  //TO représente l'heure sidérale de greenwhich en heures décimales
+  //c'est à dire que pour 6h15, l'heure TO équivalente sera 6,25
+```
+
+Finalement, étant donné que l'observateur ne se situe probablement pas sur le méridien de Greenwhich, il faut calculer l'heure sidérale locale. Pour ce faire rien de plus simple, étant donné qu'une journée est représentée par 24 heures et que la terre tourne de 360 degrés sur un tour, on ajoute une heure pour 15 degrés de longitude.
+
+```c_cpp
+  double LST = TO + (lonE / 15.0);
+  LST = fmod(LST, 24);
+  //L'heure sidérale locale en heure décimale
 ```
 
 # Stellarium et Protocole LX200
