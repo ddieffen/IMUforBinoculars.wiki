@@ -14,13 +14,41 @@ Afin de transmettre des coordonnées de la direction pointée au logiciel Stella
 # Microcontrôlleur
 
 La platine de développement choisie est le Teensy 3.2. En effet il se programme simplement en C++ grâce à la plateforme Arduino et est de nombreuses librairies existent permettant de le programmer très rapidement.
+
+![Teensy 3.2](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/Teensy3.2.jpg)
+
 Côté matériel, il s'agit d'une platine comportant de nombreuses entrées sorties dont plusieurs bus I2C, SPI et UART. Un port USB configurable très pratique pour s'interfacer avec un PC et une horloge à 72MHz. Cette horloge permet d’exécuter beaucoup de code rapidement ce qui est intéressant pour notre projet. Niveau matériel, la platine dispose aussi d'un module RTC et il suffit de souder un quartz et un pile afin d'avoir une rétention de l'heure.
+
+[https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/Teensy32pinout.png](Teensy 3.2 Pinout)
+
+Gros avantage aussi pour cette platine, même si toutes les E/S sont faites pour fonctionner en 3V3, les entrées sont tolérantes au 5V et il est donc possible de travailler si besoin avec des composant utilisant des bus sous 5V.
 
 # Centrale Inertielle
 
+La centrale inertielle de Invensense à été sélectionné pour son très bon rapport coût/performance. Ce composant semble être plus fait pour calculer l'orientation des téléphones que de faire du pointage d'étoile avec une précision à l’arc-seconde, mais suffira pour montrer que ce projet est fonctionnel.
+
+![MPU-9250](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/MPU-9250.jpg)
+
+Il est très intéressant car très simple d'utilisation. Outre la configuration de ses registres et la calibration ce composant s'interface très simplement avec un microcontrôleur. Il fournit les données d'accélération sur les 3 axes, d'accélération en rotation sur 3 axes, et un deuxième composant, gravé dans sur le même wafer de silicium intègre un magnétomètre 3 axes.
+
+En câblant simplement une alimentation 3.3V et un bus I2C, il est possible d'aller lire les mesures sur ces 9 axes. De plus la construction en un seul bloc permet de s'affranchir d'avoir à aligner mécaniquement les capteurs si ils étaient séparés et qu'il fallait les intégrer.
+
 # Récépteur GPS
 
-# Systeme de coordonnées
+Le récepteur GPS est tout ce qu'il y a de plus banal. Un petit module GPS avec une sortie série TTL utilisant le protocole NMEA0183. Ce récepteur n'a pas été choisi pour une raison de performance, mais bien pour une raison de banalité et de simplicité d'opération.
+
+![GPS](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/NEO7-GPS.jpg)
+
+# Système de coordonnées
+
+Afin de calculer la direction pointée, nous devons réaliser les opération suivantes:
+- Calculer les quaternions en utilisant l'algorithme de Mahony & Madgwick
+- Calculer les angles d'Euleur
+- Calculer le jour julien, et l'heure sidérale locale
+- Calculer l’ascension droite et la déclinaison
 
 # Stellarium et Protocole LX200
+
+Afin de communiquer avec le logiciel Stellarium, le protocole LX200 est utilisé. Le plug-in se charge d'envoyer sur le port série les commandes #:GR# et #:GD#. Il espère une réponse du télescope contenant l’ascension droite et la déclinaison. Ici le Teensy est programmé pour répondre comme si il était un télescope, ainsi Stellarium affiche la direction pointée.
+
 
