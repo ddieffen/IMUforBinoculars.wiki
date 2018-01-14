@@ -150,4 +150,6 @@ L’ascension droite et la déclinaison servent de repère pour les objets céle
 
 Afin de communiquer avec le logiciel Stellarium, le protocole LX200 est utilisé. Le plug-in se charge d'envoyer sur le port série les commandes #:GR# et #:GD#. Il espère une réponse du télescope contenant l’ascension droite et la déclinaison. Ici le Teensy est programmé pour répondre comme si il était un télescope, ainsi Stellarium affiche la direction pointée.
 
+![LX200](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/LX200.gif)
 
+Cet échange se fait au moyen d'une liaison série. Dans notre cas le microcontrôleur est configuré pour que le port usb soit reconnu comme un port série à 9600 bps.
