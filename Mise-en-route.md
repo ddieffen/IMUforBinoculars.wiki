@@ -8,6 +8,8 @@ Une fois les connections faites, charger le code de test qui est situé dans le 
 
 Une fois que les phrases NMEA0183 arrivent, attendez que le GPS obtiennes une position fixée en latitude et longitude. Cela peut prendre beaucoup de temps si le GPS n'a pas été démarré depuis longtemps ou si il à été déplacé sur de grandes distances.
 
+![NMEA0183](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/NMEA0183.gif)
+
 Vous devriez voir les lignes de test suivantes dans le moniteur série. Je vous laisse regarder la norme NMEA0183 pour les comprendre, pour notre application, la librairie TinyGps se charge de les décoder, et de nous donner accès à des valeurs latitudes longitudes "propres"
 
 ```c_cpp
