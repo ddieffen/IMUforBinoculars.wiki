@@ -22,6 +22,8 @@ Une fois ces deux programmes installés, charger l'exemple de la LED clignotante
 
 Afin de test la communication avec le GPS il faut tout d'abord relier les pin du GPS à la platine Teensy. Le Tx du GPS va se connecter au Rx du Teensy et inversement. Le VCC du GPS se connecte sur la broche Vin du Teensy. De cette manière le GPS est alimenté par le port USB. Le pin PPS du GPS est inutilisé pour le moment, mais peut être connecté sur un des GPIO de la platine au cas ou nous aurions besoin d'un signal à 1Hz stable.
 
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Schematics/GPSOnly_bb.png)
+
 Une fois les connections faites, charger le code de test qui est situé dans le dossier Code/testGPSTeensyCom. Lorsque le code est chargé ouvrez le moniteur série. Vous devriez voir des phrases au standard NMEA0183 envoyées par le GPS. Si vous ne les voyez pas tentez différentes vitesses de communication : 4800bps et 9600bps
 
 Une fois que les phrases NMEA0183 arrivent, attendez que le GPS obtiennes une position fixée en latitude et longitude. Cela peut prendre beaucoup de temps si le GPS n'a pas été démarré depuis longtemps ou si il à été déplacé sur de grandes distances.
