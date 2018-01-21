@@ -2,6 +2,70 @@
 
 # Test du GPS
 
+Afin de test la communication avec le GPS il faut tout d'abord relier les pin du GPS à la platine Teensy. Le Tx du GPS va se connecter au Rx du Teensy et inversement. Le VCC du GPS se connecte sur la broche Vin du Teensy. De cette manière le GPS est alimenté par le port USB. Le pin PPS du GPS est inutilisé pour le moment, mais peut être connecté sur un des GPIO de la platine au cas ou nous aurions besoin d'un signal à 1Hz stable.
+
+Une fois les connections faites, charger le code de test qui est situé dans le dossier Code/testGPSTeensyCom. Lorsque le code est chargé ouvrez le moniteur série. Vous devriez voir des phrases au standard NMEA0183 envoyées par le GPS. Si vous ne les voyez pas tentez différentes vitesses de communication : 4800bps et 9600bps
+
+Une fois que les phrases NMEA0183 arrivent, attendez que le GPS obtiennes une position fixée en latitude et longitude. Cela peut prendre beaucoup de temps si le GPS n'a pas été démarré depuis longtemps ou si il à été déplacé sur de grandes distances.
+
+Vous devriez voir les lignes de test suivantes dans le moniteur série. Je vous laisse regarder la norme NMEA0183 pour les comprendre, pour notre application, la librairie TinyGps se charge de les décoder, et de nous donner accès à des valeurs latitudes longitudes "propres"
+
+```c_cpp
+$GPTXT,01,01,02,u-blox ag - www.u-blox.com*50
+$GPTXT,01,01,02,HW  UBX-G70xx   00070000 *77
+$GPTXT,01,01,02,ROM CORE 1.00 (59842) Jun 27 2012 17:43:52*59
+$GPTXT,01,01,02,PROTVER 14.00*1E
+$GPTXT,01,01,02,ANTSUPERV=AC SD PDoS SR*20
+$GPTXT,01,01,02,ANTSTATUS=DONTKNOW*33
+$GPTXT,01,01,02,LLC FFFFFFFF-FFFFFFED-FFFFFFFF-FFFFFFFF-FFFFFFFD*2D
+$GPRMC,115409.92,V,,,,,,,210118,,,N*75
+$GPVTG,,,,,,,,,N*30
+$GPGGA,115409.92,,,,,0,00,99.99,,,,,,*65
+$GPGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99*30
+$GPGSV,2,1,06,02,28,221,,05,68,288,,07,54,064,,09,22,081,*78
+$GPGSV,2,2,06,20,13,309,,21,00,338,*7E
+$GPGLL,,,,,115409.92,V,N*49
+$GPTXT,01,01,02,ANTSTATUS=INIT*25
+$GPRMC,115411.00,V,,,,,,,210118,,,N*77
+$GPVTG,,,,,,,,,N*30
+$GPGGA,115411.00,,,,,0,00,99.99,,,,,,*67
+$GPGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99*30
+$GPGSV,2,1,06,02,28,221,30,05,68,288,34,07,54,064,38,09,22,081,*77
+$GPGSV,2,2,06,20,13,309,28,21,00,338,*74
+$GPGLL,,,,,115411.00,V,N*4B
+$GPRMC,115411.50,V,,,,,,,210118,,,N*72
+$GPVTG,,,,,,,,,N*30
+$GPGGA,115411.50,,,,,0,03,2.97,,,,,,*5D
+$GPGSA,A,1,05,07,02,,,,,,,,,,3.13,2.97,1.00*0C
+$GPGSV,2,1,06,02,28,221,29,05,68,288,35,07,54,064,37,09,22,081,*71
+$GPGSV,2,2,06,20,13,309,28,21,00,338,*74
+$GPGLL,,,,,115411.50,V,N*4E
+$GPTXT,01,01,02,ANTSTATUS=OK*3B
+$GPRMC,115412.00,A,4759.64342,N,00405.89396,W,0.277,,210118,,,A*6D
+
+LAT=
+47994056.000000
+ LON=
+-4098233.000000
+ SAT=
+0
+ PREC=
+0
+
+$GPVTG,,T,,M,0.277,N,0.513,K,A*26
+$GPGGA,115412.00,4759.64342,N,00405.89396,W,1,04,1.78,52.7,M,50.3,M,,*74
+LAT=
+47994056.000000
+ LON=
+-4098233.000000
+ SAT=
+4
+ PREC=
+178
+```
+
+Une fois que le GPS est fixé, le code nous affiche une latitude et longitude propre. Il est aussi possible de récupérer l'heure et une information nous donnant accès au temps écoulé depuis la dernière mise a jour de la position dans le GPS.
+
 # Test de la communication avec Stellarium
 
 Un petit code est disponible pour tester la communication avec Stellarium dans le dossier Code/TestLX200Com.
