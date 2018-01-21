@@ -10,6 +10,18 @@ Cependant pour que les capteurs fournissent une bonne information, il faut proc�
 
 # Calibration du magnétomètre
 
+Le but de la calibration du magnétomètre est de corriger les valeurs lues pour l'environnement ambiant comme un courant électrique proche ou un morceau de métal qui viendraient perturber la lecture.
+
+Le but est de faire une lecture des mesures pendant que la personne effectue des mouvements en huit dans l'espace. Le but de ces mouvements est de pouvoir connaitre la sensibilité du capteur dans toutes les directions. Si on met ce relevé brut sur un graphique, on obtiens cela:
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/mangetoBrut.png)
+
+En calculant les centres de toutes ces sphères, on peut calculer les valeurs d'offset de mesure pour chacun des axes. Une fois ces valeurs d'offset retirées, on obtiens des mesures comme cela:
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/mangetoCentr%C3%A9s.png)
+
+On peut comprendre pourquoi dans le premier cas, des mesures non calibrées donnerons des résultats inutiles. Il reste maintenant à calculer l'excentricité de ces ellipses pour les corriger et en faire des sphères.
+
 # Calibration de l'accéléromètre
 
 # Calibration du gyromètre
