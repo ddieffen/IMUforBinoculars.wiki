@@ -125,3 +125,5 @@ La platine Teensy intègre une horloge RTC, ceci permet de stocker l'heure et su
 Tout d'abord attention, il faut utiliser le stockage EEPROM avec parcimonie. En effet la mémoire est fait pour pouvoir stocker environ 100 000 fois une valeur. Après ça, l'emplacement risque d’être corrompu et de ne plus bien stocker les valeurs. Il faut donc uniquement utiliser le stockage à la mise sous tension et a l’arrêt du microcontrôleur, mais pas dans une boucle for à 1 kHz.
 
 # Test de la centrale inertielle
+
+Afin de tester la centrale inertielle, charger le code du dossier Code/testIMUCom/ dans le Teensy. Démarrer rapidement un moniteur série afin de voir les messages du microcontrôleur.
