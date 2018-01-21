@@ -22,6 +22,11 @@ En calculant les centres de toutes ces sphères, on peut calculer les valeurs d'
 
 On peut comprendre pourquoi dans le premier cas, des mesures non calibrées donnerons des résultats inutiles. Il reste maintenant à calculer l'excentricité de ces ellipses pour les corriger et en faire des sphères.
 
+La dernière étape de la calibration consiste à mettre toutes les amplitudes à la même échelle. Cela à pour effet de rendre la réponse des 3 capteurs plus rondes et moins elliptique.
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/mangetoNorm.png)
+
+
 # Calibration de l'accéléromètre
 
 # Calibration du gyromètre
