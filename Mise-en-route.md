@@ -120,4 +120,8 @@ Le reste de le configuration est optionnelle, on peut lui donner un nom, affiche
 
 La platine Teensy intègre une horloge RTC, ceci permet de stocker l'heure et surtout, de la faire avancer même lorsque le Teensy n'est pas alimenté. Pour que cela fonctionne il faut ajouter un quartz à 32.768 kHz sur l'arrière de la platine et une pile de 3V. La pile va se contenter d'alimenter l'horloge RTC lorsque le Teensy n'est pas alimenté par le port USB et le quartz est fait garder l'horloge à l'heure. (2^15 = 32768, ou en version binaire 0b1000000000000000, le prescaler du RTC compte de 0 à 32768 pour donner un intervalle de sortie à 1Hz)
 
+# Test du stockage en mémoire EEPROM
+
+Tout d'abord attention, il faut utiliser le stockage EEPROM avec parcimonie. En effet la mémoire est fait pour pouvoir stocker environ 100 000 fois une valeur. Après ça, l'emplacement risque d’être corrompu et de ne plus bien stocker les valeurs. Il faut donc uniquement utiliser le stockage à la mise sous tension et a l’arrêt du microcontrôleur, mais pas dans une boucle for à 1 kHz.
+
 # Test de la centrale inertielle
