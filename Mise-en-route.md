@@ -147,6 +147,12 @@ Tout d'abord attention, il faut utiliser le stockage EEPROM avec parcimonie. En 
 
 # Test de la centrale inertielle
 
+La centrale inertielle se connecte a la platine Teensy au moyen de 4 fils : deux pour l'alimentation, et deux autres pour le bus I2C.
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Schematics/IMUOnly_bb.png)
+
+Si vous avez des problèmes de communication, ou pour l'explication sur les deux résistances, allez voir la page dépannage.
+
 Afin de tester la centrale inertielle, charger le code du dossier Code/testIMUCom/ dans le Teensy. Démarrer rapidement un moniteur série afin de voir les messages du microcontrôleur.
 
 Après le démarrage vous devriez voir sur le port série quelques messages relatif à l'initialisation du microcontrolleur et de la centrale inertielle
