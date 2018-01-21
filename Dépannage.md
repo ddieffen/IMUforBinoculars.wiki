@@ -18,3 +18,5 @@ En raccourcissant le câble et en abaissant la valeur de la résistance de pull-
 Par défaut le port série communique à 9600 bps, le signal sur le port TX du GPS, ou sur le pin GPIO0 ou RX1 du Teensy doit ressembler à la capture d'écran ci-dessous.
 
 ![UART-GPS](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/GPS-TTL-UART.png)
+
+Avec le trigger de oscilloscope déclenchant sur un start du signal de l'UART, on voit qu'il arrive bien à décoder la trame au format ASCII : "$GPRM"
