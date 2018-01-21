@@ -2,7 +2,21 @@
 
 Tout d'abord installer l'interface de programmation (IDE) "Arduino IDE", ensuite installer l'extension spécifique pour Teensy appelée "teensyduino".
 
+Une fois que ces deux programmes ont été installés, vous pouvez tenter de démarrer Arduino et de charger le programme d'exemple "Blink" qui fait clignoter la diode intégrée à la carte.
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/ArduinoBlink.png)
+
+Une fois que le programme est chargé dans Arduino IDE, il faut s'assurer que le Teensy est bien branché sur le port USB et  qu'il soit bien détecte par le PC comme port série virtuel. Ensuite, il faut configurer Arduino IDE pour lui indiquer les options de programmation. Pour ce faire, regardez la capture d'écran ci-dessous:
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/TeensyArduinoConfig.png)
+
+Une fois que tout est bien configuré vous pouvez cliquer sur "Téléverser", une autre petite fenetre va apparaitre, il s'agit du module pour programmer le Teensy:
+
+![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/ArduinoUpload.png)
+
 Une fois ces deux programmes installés, charger l'exemple de la LED clignotante sur le Teensy et voir si cela se passe bien et que la LED clignote bien.
+
+![](https://github.com/ddieffen/IMUforBinoculars/blob/master/Wiki/TeensyBlink.gif)
 
 # Test du GPS
 
