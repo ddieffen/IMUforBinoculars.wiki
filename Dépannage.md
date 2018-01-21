@@ -14,3 +14,7 @@ En raccourcissant le câble et en abaissant la valeur de la résistance de pull-
 # Pas de communication avec le GPS
 
 - Le GPS communique au moyen d'une liaison série asynchrone TTL. Les données sont échangées à 9600 bps sur cette ligne, le port série utilisé dans le Teensy doit donc être configuré pour fonctionner à 9600 bps, il faut vérifier cela dans le setup.
+
+Par défaut le port série communique à 9600 bps, le signal sur le port TX du GPS, ou sur le pin GPIO0 ou RX1 du Teensy doit ressembler à la capture d'écran ci-dessous.
+
+![UART-GPS](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/GPS-TTL-UART.png)
