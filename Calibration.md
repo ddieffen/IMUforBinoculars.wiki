@@ -26,6 +26,7 @@ La dernière étape de la calibration consiste à mettre toutes les amplitudes �
 
 ![](https://github.com/ddieffen/IMUforBinoculars/raw/master/Wiki/mangetoNorm.png)
 
+Le fichier de calibration qui à servi d'exemple pour faire ces courbes est disponible ici : /Wiki/magnetoCalibration.xlsx
 
 # Calibration de l'accéléromètre
 
