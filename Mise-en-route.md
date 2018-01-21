@@ -127,3 +127,78 @@ Tout d'abord attention, il faut utiliser le stockage EEPROM avec parcimonie. En 
 # Test de la centrale inertielle
 
 Afin de tester la centrale inertielle, charger le code du dossier Code/testIMUCom/ dans le Teensy. Démarrer rapidement un moniteur série afin de voir les messages du microcontrôleur.
+
+Après le démarrage vous devriez voir sur le port série quelques messages relatif à l'initialisation du microcontrolleur et de la centrale inertielle
+
+```c_cpp
+Ports et LED initialisés
+MPU9250
+9-DOF 16-bit
+motion sensor
+60 ug LSB
+MPU9250 I AM 71 I should be 71
+```
+
+Ceci nous montre que le Teensy est bien initialisé et que la centrale inertielle répond correctement à son adresse sur le bus I2C.
+
+l faut maintenant que le capteur soit bien à plat et ne bouge surtout pas. Une procédure de calibration va exciter le capteur de manière microscopique afin d'en mesurer la réponse. Cette réponse va être comparée à la calibration réalisée en usine et un ratio en % va indiquer la différence entre la calibration usine et celle qui viens de se produire.
+
+```c_cpp
+MPU9250 is online, starting self test and calibration...
+Be flat and motionless
+Be flat and motionless
+Be flat and motionless
+Be flat and motionless
+Be flat and motionless
+x-axis self test: acceleration trim within : -0.3% of factory value
+y-axis self test: acceleration trim within : 1.0% of factory value
+z-axis self test: acceleration trim within : 3.4% of factory value
+x-axis self test: gyration trim within : 0.6% of factory value
+y-axis self test: gyration trim within : 0.5% of factory value
+z-axis self test: gyration trim within : 0.4% of factory value
+MPU9250 bias
+ x   y   z  
+-7123-345mg-1.91.80.2o/s
+```
+
+Maintenant le programme va tenter d’appeler le magnétomètre qui est à une adresses différente sur le même bus I2C
+
+```c_cpp
+AK8963 I AM 48 I should be 48
+AK8963 initialized for active data mode....
+```
+
+Ceci nous montre qu'il y a une bonne communication entre le Teensy et le magnétomère. Une fois que la communication est établie, 256 points de mesures sur les axes X, Y et Z du magnétomètre vont être réalisés. Ces mesures servent à calibrer les amplitudes et offset des mesures sur le magnétomètre.
+
+```c_cpp
+Mag Calibration: Wave device in a figure eight until done!
+Magnetic Calib. 0/256
+Magnetic Calib. 1/256
+Magnetic Calib. 2/256
+Magnetic Calib. 3/256
+...
+...
+Magnetic Calib. 255/256
+Mag Calibration done!
+X-Axis sensitivity adjustment value 1.19
+Y-Axis sensitivity adjustment value 1.19
+Z-Axis sensitivity adjustment value 1.14
+AK8963
+ASAX 
+1.19
+ASAY 
+1.19
+ASAZ 
+1.14
+```
+
+Une fois cette calibration réalisée, l'algorithme de Sebastian Madgwick permettant le calcul des angles Yaw, Pitch et Roll est appelé des que de nouvelles données sont reçues de la centrale inertielle au travers du bus I2C. Cet algorithme va intégrer les accélérations en rotation et corriger les mesures en utilisant le vecteur gravité et le nord magnétique. Le programme donne ainsi une estimation des 3 angles Yaw, Pitch et Roll
+
+
+```c_cpp
+Yaw, Pitch, Roll: 323.46, 67.63, -59.96
+Yaw, Pitch, Roll: 323.53, 67.63, -59.89
+Yaw, Pitch, Roll: 323.57, 67.62, -59.85
+Yaw, Pitch, Roll: 323.61, 67.62, -59.81
+Yaw, Pitch, Roll: 323.65, 67.61, -59.77
+```
